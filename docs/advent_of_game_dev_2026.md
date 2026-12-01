@@ -157,7 +157,7 @@ Game loop je základ všech dalších dní. Nejprve ověř samotný toolchain, a
 - [x] V `src/main.odin` importuj `vendor:raylib`, inicializuj okno a nastav 60 FPS.
 - [x] V cyklu vykresli tmavé pozadí, název hry a počítadlo FPS; ukonči cyklus přes `WindowShouldClose`.
 - [x] Přidej README s příkazy spuštění, verzí toolchainu a pracovním adresářem; založ test-log.
-- [ ] Sestav EXE a spusť jej mimo editor.
+- [x] Sestav EXE a spusť jej mimo editor.
 
 #### E. Technická specifikace
 
@@ -172,18 +172,18 @@ Tmavé okno s titulkem Dungeon Descent a viditelným FPS počítadlem, které lz
 
 #### G. Testování
 
-- [ ] Spusť `odin run src` dvakrát; oba starty bez chyb.
-- [ ] Nech okno běžet 60 sekund; zkontroluj, že reaguje na přesun a FPS se stabilizuje kolem 60 na vývojovém PC.
-- [ ] Zavři přes křížek a ověř návrat do terminálu bez pádu; opakuj s Esc.
-- [ ] Sestav z čistého checkoutu podle README a spusť EXE.
+- [x] Spusť `odin run src` dvakrát; oba starty bez chyb.
+- [x] Nech okno běžet 60 sekund; zkontroluj, že reaguje na přesun a FPS se stabilizuje kolem 60 na vývojovém PC.
+- [x] Zavři přes křížek a ověř návrat do terminálu bez pádu; opakuj s Esc.
+- [x] Sestav z čistého checkoutu podle README a spusť EXE.
 
 #### H. Kritéria dokončení
 
-- [ ] Vývojový i samostatný build fungují.
-- [ ] Okno má přesně 1280 × 720 klientských pixelů a cílových 60 FPS.
-- [ ] Po ukončení nezůstává visící proces; návod reprodukuje build.
+- [x] Vývojový i samostatný build fungují.
+- [x] Okno má přesně 1280 × 720 klientských pixelů a cílových 60 FPS.
+- [x] Po ukončení nezůstává visící proces; návod reprodukuje build.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 

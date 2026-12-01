@@ -1,4 +1,9 @@
-## How to run
-```odin
+# RUN
+```bash
 odin run src
+```
+
+# BUILD
+```bash
+odin build src
 ```

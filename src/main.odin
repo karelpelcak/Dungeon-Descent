@@ -2,10 +2,14 @@ package main
 
 import rl "vendor:raylib"
 
+SCREEN_WIDTH :: 1280
+SCREEN_HEIGHT :: 720
+TARGET_FPS :: 60
+
 main :: proc() {
-	rl.InitWindow(1280, 720, "Dungeon Descent")
+	rl.InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent")
 	defer rl.CloseWindow()
-	rl.SetTargetFPS(60)
+	rl.SetTargetFPS(TARGET_FPS)
 
 	for !rl.WindowShouldClose() {
 		rl.BeginDrawing()
