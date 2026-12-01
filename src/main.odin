@@ -16,7 +16,7 @@ main :: proc() {
 
 		rl.ClearBackground(rl.GRAY)
 		text_width := rl.MeasureText("Dungeon Descent", 50)
-		rl.DrawText("Dungeon Descent", 1280 / 2 - text_width / 2, 200, 50, rl.WHITE)
+		rl.DrawText("Dungeon Descent", SCREEN_WIDTH / 2 - text_width / 2, 200, 50, rl.WHITE)
 		rl.DrawFPS(30, 30)
 
 		rl.EndDrawing()
