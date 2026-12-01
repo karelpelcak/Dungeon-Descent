@@ -152,11 +152,11 @@ Game loop je základ všech dalších dní. Nejprve ověř samotný toolchain, a
 
 #### D. Konkrétní úkoly
 
-- [ ] Nainstaluj Odin podle oficiálního návodu a ověř `odin version` v novém terminálu.
-- [ ] Vytvoř Git repozitář, složky `src`, `build`, `assets` a `docs`; ignoruj build a lokální konfiguraci editoru.
-- [ ] V `src/main.odin` importuj `vendor:raylib`, inicializuj okno a nastav 60 FPS.
-- [ ] V cyklu vykresli tmavé pozadí, název hry a počítadlo FPS; ukonči cyklus přes `WindowShouldClose`.
-- [ ] Přidej README s příkazy spuštění, verzí toolchainu a pracovním adresářem; založ test-log.
+- [x] Nainstaluj Odin podle oficiálního návodu a ověř `odin version` v novém terminálu.
+- [x] Vytvoř Git repozitář, složky `src`, `build`, `assets` a `docs`; ignoruj build a lokální konfiguraci editoru.
+- [x] V `src/main.odin` importuj `vendor:raylib`, inicializuj okno a nastav 60 FPS.
+- [x] V cyklu vykresli tmavé pozadí, název hry a počítadlo FPS; ukonči cyklus přes `WindowShouldClose`.
+- [x] Přidej README s příkazy spuštění, verzí toolchainu a pracovním adresářem; založ test-log.
 - [ ] Sestav EXE a spusť jej mimo editor.
 
 #### E. Technická specifikace
@@ -490,9 +490,9 @@ Náhodná mapa musí být hratelná pro každý seed. Pro jednoduchost generuj o
 #### E. Technická specifikace
 
 - Struktury: `Rng :: struct { state: u32 }`, `Room.seed: u32`, dočasné pole visited a fronta indexů s head indexem; dočasnou paměť po BFS uvolni.
-- Procedury: `rng_next`, `rng_range`, `generate_room(seed: u32) -> Room`, `room_validate`, `reachable_tiles`. Xorshift: `x 
-- = x << 13`, `x 
-- = x >> 17`, `x 
+- Procedury: `rng_next`, `rng_range`, `generate_room(seed: u32) -> Room`, `room_validate`, `reachable_tiles`. Xorshift: `x
+- = x << 13`, `x
+- = x >> 17`, `x
 - = x << 5` (u32).
 - Vstup: seed; výstup: vlastněná validní Room. Pro běžný start použij seed odvozený z `GetRandomValue`; pro test explicitní seed. Navazuje na mapu, kolize a kameru.
 
