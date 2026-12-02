@@ -9,16 +9,19 @@ TARGET_FPS :: 60
 main :: proc() {
 	rl.InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent")
 	defer rl.CloseWindow()
+
 	rl.SetTargetFPS(TARGET_FPS)
 
+	game: Game
+
+	game_init(&game)
+	defer game_shutdown(&game)
+
 	for !rl.WindowShouldClose() {
-		rl.BeginDrawing()
+		input := read_input()
+		dt := rl.GetFrameTime()
 
-		rl.ClearBackground(rl.GRAY)
-		text_width := rl.MeasureText("Dungeon Descent", 50)
-		rl.DrawText("Dungeon Descent", SCREEN_WIDTH / 2 - text_width / 2, 200, 50, rl.WHITE)
-		rl.DrawFPS(30, 30)
-
-		rl.EndDrawing()
+		game_update(&game, input, dt)
+		game_render(&game)
 	}
 }
