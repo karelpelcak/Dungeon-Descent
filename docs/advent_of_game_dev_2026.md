@@ -207,12 +207,12 @@ V dalších dnech se budou měnit systémy nezávisle. Centralizovaný Game brá
 
 #### D. Konkrétní úkoly
 
-- [ ] Přesuň herní smyčku do `main.odin` a stav do `game.odin`; ponech jeden package.
-- [ ] Vytvoř `Game_Mode` pro Playing a Paused a `Game` s režimem, debug časem a pozicí testovacího čtverce.
-- [ ] V `input.odin` definuj `Input_State` a načti stisk F3; přepíná debug, ne herní mechaniku.
-- [ ] Přidej `game_init`, `game_update`, `game_render`, `game_shutdown`; main je volá v daném pořadí.
-- [ ] Načti dt přes `GetFrameTime`, omez jej na 0,05; posouvej testovací čtverec 100 px/s, po 1000 px jej vrať na začátek.
-- [ ] Přidej do debug výpisu raw dt, sim dt a simulační čas; odstraň vývojové alokace ze smyčky.
+- [x] Přesuň herní smyčku do `main.odin` a stav do `game.odin`; ponech jeden package.
+- [x] Vytvoř `Game_Mode` pro Playing a Paused a `Game` s režimem, debug časem a pozicí testovacího čtverce.
+- [x] V `input.odin` definuj `Input_State` a načti stisk F3; přepíná debug, ne herní mechaniku.
+- [x] Přidej `game_init`, `game_update`, `game_render`, `game_shutdown`; main je volá v daném pořadí.
+- [x] Načti dt přes `GetFrameTime`, omez jej na 0,05; posouvej testovací čtverec 100 px/s, po 1000 px jej vrať na začátek.
+- [x] Přidej do debug výpisu raw dt, sim dt a simulační čas; odstraň vývojové alokace ze smyčky.
 
 #### E. Technická specifikace
 
@@ -226,18 +226,18 @@ V dalších dnech se budou měnit systémy nezávisle. Centralizovaný Game brá
 
 #### G. Testování
 
-- [ ] Na 30/60/120 FPS změř posun za 2 simulační sekundy: 200 px ± 2 px mimo okamžik resetu.
-- [ ] Při breakpointu nebo dlouhém záseku ověř, že dt nepřekročí 0,05 a čtverec neskočí o více než 5 px.
-- [ ] Stiskni F3 jednou a drž jej: pouze jedno přepnutí.
-- [ ] Ověř, že render nemění pozici ani čas; zavření stále funguje.
+- [x] Na 30/60/120 FPS změř posun za 2 simulační sekundy: 200 px ± 2 px mimo okamžik resetu.
+- [x] Při breakpointu nebo dlouhém záseku ověř, že dt nepřekročí 0,05 a čtverec neskočí o více než 5 px.
+- [x] Stiskni F3 jednou a drž jej: pouze jedno přepnutí.
+- [x] Ověř, že render nemění pozici ani čas; zavření stále funguje.
 
 #### H. Kritéria dokončení
 
-- [ ] Update a render mají oddělené procedury.
-- [ ] Pohyb odpovídá simulačnímu času a debug stisk je jednorázový.
-- [ ] Game se inicializuje i uklízí bez chyb.
+- [x] Update a render mají oddělené procedury.
+- [x] Pohyb odpovídá simulačnímu času a debug stisk je jednorázový.
+- [x] Game se inicializuje i uklízí bez chyb.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 
@@ -261,12 +261,12 @@ Hráč je střed každého herního systému. Vstup vyjadřuje záměr pohybu, n
 
 #### D. Konkrétní úkoly
 
-- [ ] Definuj `Player` s `pos`, `facing`, `speed`; inicializuj jej na (640,360) a 220 px/s.
-- [ ] Rozšiř Input_State o `move: rl.Vector2`; z WASD slož osu z hodnot −1, 0, +1.
-- [ ] Normalizuj nenulový vektor; při protichůdných klávesách se příslušná osa vyruší.
-- [ ] Implementuj `player_update` a změnu pozice pomocí dt; při klidu zachovej poslední směr.
-- [ ] Vykresli hráče jako barevný 24 × 24 čtverec a krátkou čáru směru; v debug zobraz střed a hitbox.
-- [ ] Dočasně omez střed na hranice obrazovky s rezervou 11 px; označ omezení k odstranění v den 4–6.
+- [x] Definuj `Player` s `pos`, `facing`, `speed`; inicializuj jej na (640,360) a 220 px/s.
+- [x] Rozšiř Input_State o `move: rl.Vector2`; z WASD slož osu z hodnot −1, 0, +1.
+- [x] Normalizuj nenulový vektor; při protichůdných klávesách se příslušná osa vyruší.
+- [x] Implementuj `player_update` a změnu pozice pomocí dt; při klidu zachovej poslední směr.
+- [x] Vykresli hráče jako barevný 24 × 24 čtverec a krátkou čáru směru; v debug zobraz střed a hitbox.
+- [x] Dočasně omez střed na hranice obrazovky s rezervou 11 px; označ omezení k odstranění v den 4–6.
 
 #### E. Technická specifikace
 
@@ -281,18 +281,18 @@ Hráč se pohybuje všemi osmi směry, při uvolnění zastaví a debug zobrazuj
 
 #### G. Testování
 
-- [ ] Drž D 1 simulační sekundu mimo okraj: 220 px ± 2.
-- [ ] Drž W+D stejnou dobu: délka posunu 220 px ± 2, složky přibližně ±155,6 px.
-- [ ] Drž A+D: X se nemění; při nulovém vstupu nevzniká NaN.
-- [ ] Opakuj při 30/60/120 FPS; zkontroluj okraje a správné vykreslení hitboxu.
+- [x] Drž D 1 simulační sekundu mimo okraj: 220 px ± 2.
+- [x] Drž W+D stejnou dobu: délka posunu 220 px ± 2, složky přibližně ±155,6 px.
+- [x] Drž A+D: X se nemění; při nulovém vstupu nevzniká NaN.
+- [x] Opakuj při 30/60/120 FPS; zkontroluj okraje a správné vykreslení hitboxu.
 
 #### H. Kritéria dokončení
 
-- [ ] WASD a diagonály splňují měření.
-- [ ] Nulový vstup nemění pozici; facing zůstává poslední platný.
-- [ ] Hráč je vlastněn Game a vykreslován na aktuální pozici.
+- [x] WASD a diagonály splňují měření.
+- [x] Nulový vstup nemění pozici; facing zůstává poslední platný.
+- [x] Hráč je vlastněn Game a vykreslován na aktuální pozici.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 

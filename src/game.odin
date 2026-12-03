@@ -13,7 +13,7 @@ Game :: struct {
 	raw_dt:        f32,
 	sim_dt:        f32,
 	sim_time:      f64,
-	test_position: rl.Vector2,
+	player:        Player,
 }
 
 MAX_DELTA_TIME :: 0.05
@@ -24,7 +24,7 @@ game_init :: proc(g: ^Game) {
 	g^ = Game {
 		mode          = .Playing,
 		debug_enabled = true,
-		test_position = {0, 300},
+		player        = player_init(),
 	}
 }
 
@@ -42,12 +42,10 @@ game_update :: proc(g: ^Game, input: Input_State, dt: f32) {
 
 	g.sim_time += f64(g.sim_dt)
 
-	g.test_position.x += TEST_SPEED * g.sim_dt
+	player_update(&g.player, input, dt)
 
-
-	if g.test_position.x >= TEST_DISTANCE {
-		g.test_position.x = +TEST_DISTANCE
-	}
+	// DELETE
+	player_clamp(&g.player, 1280, 720)
 }
 
 game_render :: proc(g: ^Game) {
@@ -56,9 +54,9 @@ game_render :: proc(g: ^Game) {
 
 	rl.ClearBackground(rl.BLACK)
 
-	rl.DrawRectangleV(g.test_position, {40, 40}, rl.ORANGE)
-
 	if g.debug_enabled {game_render_debug(g)}
+
+	player_render(&g.player, g.debug_enabled)
 }
 
 game_render_debug :: proc(g: ^Game) {
@@ -71,8 +69,6 @@ game_render_debug :: proc(g: ^Game) {
 	rl.DrawText(rl.TextFormat("Sim DT: %.6f s", f64(g.sim_dt)), 20, 75, 20, rl.WHITE)
 
 	rl.DrawText(rl.TextFormat("Sim Time: %.3f s", g.sim_time), 20, 100, 20, rl.WHITE)
-
-	rl.DrawText(rl.TextFormat("Position X: %.2f", f64(g.test_position.x)), 20, 125, 20, rl.WHITE)
 
 	rl.DrawText("F3 - Toggle debug", 20, 150, 20, rl.LIGHTGRAY)
 }
