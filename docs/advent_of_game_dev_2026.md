@@ -316,12 +316,12 @@ Camera2D transformuje svět na obraz, HUD transformaci nesmí používat. Přím
 
 #### D. Konkrétní úkoly
 
-- [ ] Založ `camera.odin` s inicializací Camera2D (`offset={640,360}`, `target=player.pos`, rotation 0, zoom 1).
-- [ ] Přidej do Game kameru; aktualizuj target po pohybu hráče a před výpočtem míření.
+- [x] Založ `camera.odin` s inicializací Camera2D (`offset={640,360}`, `target=player.pos`, rotation 0, zoom 1).
+- [x] Přidej do Game kameru; aktualizuj target po pohybu hráče a před výpočtem míření.
 - [ ] Nahraď dočasný limit obrazovky limitem testovacího světa 1536 × 1024.
-- [ ] Omez target na interval poloviny viewportu až rozměr světa minus polovina viewportu; u menší mapy vycentruj osu.
-- [ ] Obal světové kreslení `BeginMode2D` a `EndMode2D`; debug text nech mimo.
-- [ ] Vykresli testovací mřížku a kurzor ve světě přes `GetScreenToWorld2D`; při vstupu do místnosti později kameru přesuň okamžitě.
+- [x] Omez target na interval poloviny viewportu až rozměr světa minus polovina viewportu; u menší mapy vycentruj osu.
+- [x] Obal světové kreslení `BeginMode2D` a `EndMode2D`; debug text nech mimo.
+- [x] Vykresli testovací mřížku a kurzor ve světě přes `GetScreenToWorld2D`; při vstupu do místnosti později kameru přesuň okamžitě.
 
 #### E. Technická specifikace
 
@@ -336,18 +336,18 @@ Hráč běhá po větším světě a kamera jej sleduje, mřížka se posouvá, 
 
 #### G. Testování
 
-- [ ] Uprostřed světa porovnej screen pozici hráče s (640,360) s tolerancí 1 px.
-- [ ] Dojdi ke všem čtyřem hranám; kamera neukazuje mimo mapu.
-- [ ] Při pohybu myši ověř, že světový marker leží pod kurzorem i u krajů.
-- [ ] Ověř převod screen→world→screen s odchylkou nejvýše 1 px.
+- [x] Uprostřed světa porovnej screen pozici hráče s (640,360) s tolerancí 1 px.
+- [x] Dojdi ke všem čtyřem hranám; kamera neukazuje mimo mapu.
+- [x] Při pohybu myši ověř, že světový marker leží pod kurzorem i u krajů.
+- [x] Ověř převod screen→world→screen s odchylkou nejvýše 1 px.
 
 #### H. Kritéria dokončení
 
-- [ ] Kamera sleduje hráče a respektuje hranice.
-- [ ] HUD/debug se nepohybuje se světem.
-- [ ] Míření odpovídá aktuální kameře.
+- [x] Kamera sleduje hráče a respektuje hranice.
+- [x] HUD/debug se nepohybuje se světem.
+- [x] Míření odpovídá aktuální kameře.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 

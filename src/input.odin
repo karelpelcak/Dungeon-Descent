@@ -5,6 +5,8 @@ import rl "vendor:raylib"
 Input_State :: struct {
 	debug_pressed: bool,
 	move:          rl.Vector2,
+	mouse_screen:  rl.Vector2,
+	aim_world:     rl.Vector2,
 }
 
 read_input :: proc() -> Input_State {
@@ -27,6 +29,8 @@ read_input :: proc() -> Input_State {
 	if rl.IsKeyDown(.D) {
 		input.move.x += 1
 	}
+
+	input.mouse_screen = rl.GetMousePosition()
 
 	return input
 }

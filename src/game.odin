@@ -14,17 +14,22 @@ Game :: struct {
 	sim_dt:        f32,
 	sim_time:      f64,
 	player:        Player,
+	camera:        rl.Camera2D,
 }
 
 MAX_DELTA_TIME :: 0.05
 TEST_SPEED :: 100.0
 TEST_DISTANCE :: 1000.0
 
+WORLD_WIDTH :: 1536
+WORLD_HEIGHT :: 1024
+
 game_init :: proc(g: ^Game) {
 	g^ = Game {
 		mode          = .Playing,
 		debug_enabled = true,
 		player        = player_init(),
+		camera        = camera_init(g.player.pos),
 	}
 }
 
@@ -42,13 +47,14 @@ game_update :: proc(g: ^Game, input: Input_State, dt: f32) {
 
 	g.sim_time += f64(g.sim_dt)
 
-	player_update(&g.player, input, dt)
-
-	// DELETE
-	player_clamp(&g.player, 1280, 720)
+	player_update(&g.player, input, g.sim_dt)
+	camera_update(&g.camera, g.player.pos, {WORLD_WIDTH, WORLD_HEIGHT})
 }
 
 game_render :: proc(g: ^Game) {
+	mouse_screen := rl.GetMousePosition()
+	aim_world := screen_to_world(g.camera, mouse_screen)
+
 	rl.BeginDrawing()
 	defer rl.EndDrawing()
 
@@ -56,7 +62,21 @@ game_render :: proc(g: ^Game) {
 
 	if g.debug_enabled {game_render_debug(g)}
 
+	rl.BeginMode2D(g.camera)
+
 	player_render(&g.player, g.debug_enabled)
+
+	for x := 0; x <= WORLD_WIDTH; x += 64 {
+		rl.DrawLine(i32(x), 0, i32(x), WORLD_HEIGHT, rl.LIGHTGRAY)
+	}
+
+	for y := 0; y <= WORLD_HEIGHT; y += 64 {
+		rl.DrawLine(0, i32(y), WORLD_WIDTH, i32(y), rl.LIGHTGRAY)
+	}
+
+	rl.DrawCircleV(aim_world, 5, rl.RED)
+
+	rl.EndMode2D()
 }
 
 game_render_debug :: proc(g: ^Game) {

@@ -58,10 +58,3 @@ player_render :: proc(p: ^Player, debug: bool) {
 		rl.DrawRectangleLinesEx(bounds, 1, rl.GREEN)
 	}
 }
-
-player_clamp :: proc(p: ^Player, screen_width, screen_height: f32) {
-	half := f32(PLAYER_SIZE) / 2
-
-	p.pos.x = max(half, min(p.pos.x, screen_width - half))
-	p.pos.y = max(half, min(p.pos.y, screen_height - half))
-}
