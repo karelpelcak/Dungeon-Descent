@@ -1,5 +1,6 @@
 package main
 
+import "core:fmt"
 import rl "vendor:raylib"
 
 Game_Mode :: enum {
@@ -15,6 +16,7 @@ Game :: struct {
 	sim_time:      f64,
 	player:        Player,
 	camera:        rl.Camera2D,
+	room:          Room,
 }
 
 MAX_DELTA_TIME :: 0.05
@@ -28,9 +30,12 @@ game_init :: proc(g: ^Game) {
 	g^ = Game {
 		mode          = .Playing,
 		debug_enabled = true,
-		player        = player_init(),
-		camera        = camera_init(g.player.pos),
 	}
+	g.room = room_init_fixed()
+	g.player = player_init(g.room.spawn)
+	g.camera = camera_init(g.player.pos)
+
+	fmt.println("Len: {}", len(g.room.tiles))
 }
 
 game_update :: proc(g: ^Game, input: Input_State, dt: f32) {
@@ -64,17 +69,18 @@ game_render :: proc(g: ^Game) {
 
 	rl.BeginMode2D(g.camera)
 
+	room_render(&g.room)
 	player_render(&g.player, g.debug_enabled)
 
-	for x := 0; x <= WORLD_WIDTH; x += 64 {
-		rl.DrawLine(i32(x), 0, i32(x), WORLD_HEIGHT, rl.LIGHTGRAY)
-	}
+	// for x := 0; x <= WORLD_WIDTH; x += 64 {
+	// 	rl.DrawLine(i32(x), 0, i32(x), WORLD_HEIGHT, rl.LIGHTGRAY)
+	// }
 
-	for y := 0; y <= WORLD_HEIGHT; y += 64 {
-		rl.DrawLine(0, i32(y), WORLD_WIDTH, i32(y), rl.LIGHTGRAY)
-	}
+	// for y := 0; y <= WORLD_HEIGHT; y += 64 {
+	// 	rl.DrawLine(0, i32(y), WORLD_WIDTH, i32(y), rl.LIGHTGRAY)
+	// }
 
-	rl.DrawCircleV(aim_world, 5, rl.RED)
+	// rl.DrawCircleV(aim_world, 5, rl.RED)
 
 	rl.EndMode2D()
 }
@@ -94,5 +100,6 @@ game_render_debug :: proc(g: ^Game) {
 }
 
 game_shutdown :: proc(g: ^Game) {
+	room_destroy(&g.room)
 	g^ = Game{}
 }

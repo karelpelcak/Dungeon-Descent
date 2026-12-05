@@ -8,8 +8,8 @@ Player :: struct {
 	speed:  f32,
 }
 
-player_init :: proc() -> Player {
-	return Player{pos = {640, 320}, facing = {0, -1}, speed = 220.0}
+player_init :: proc(spawn: rl.Vector2) -> Player {
+	return Player{pos = spawn, facing = {0, -1}, speed = 220.0}
 }
 
 player_update :: proc(p: ^Player, input: Input_State, dt: f32) {

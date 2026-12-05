@@ -318,7 +318,7 @@ Camera2D transformuje svět na obraz, HUD transformaci nesmí používat. Přím
 
 - [x] Založ `camera.odin` s inicializací Camera2D (`offset={640,360}`, `target=player.pos`, rotation 0, zoom 1).
 - [x] Přidej do Game kameru; aktualizuj target po pohybu hráče a před výpočtem míření.
-- [ ] Nahraď dočasný limit obrazovky limitem testovacího světa 1536 × 1024.
+- [x] Nahraď dočasný limit obrazovky limitem testovacího světa 1536 × 1024.
 - [x] Omez target na interval poloviny viewportu až rozměr světa minus polovina viewportu; u menší mapy vycentruj osu.
 - [x] Obal světové kreslení `BeginMode2D` a `EndMode2D`; debug text nech mimo.
 - [x] Vykresli testovací mřížku a kurzor ve světě přes `GetScreenToWorld2D`; při vstupu do místnosti později kameru přesuň okamžitě.
@@ -371,12 +371,12 @@ Tilemap je logická mřížka, ne pouze grafika. Stejná data rozhodují o průc
 
 #### D. Konkrétní úkoly
 
-- [ ] Definuj `Tile` jako Floor, Wall a `Room` s width, height, tiles, spawn, exit_pos.
-- [ ] Alokuj 48 × 32 prvků, vyplň podlahu, obvodové zdi a dvě vnitřní překážky mimo hlavní koridor.
-- [ ] Vstup umísti do středu buňky (2,16), výstup do (45,16); vyznač je barvou, dveře zatím nepřenášejí.
-- [ ] Implementuj bezpečné čtení tile a převod world↔tile; zápis pouze uvnitř rozměrů.
-- [ ] Vykresli dlaždice v režimu kamery, odliš Floor/Wall kontrastní tmavou paletou.
-- [ ] Při inicializaci umísti hráče na spawn, při ukončení uvolni pole tiles; kamera čte skutečný rozměr místnosti.
+- [x] Definuj `Tile` jako Floor, Wall a `Room` s width, height, tiles, spawn, exit_pos.
+- [x] Alokuj 48 × 32 prvků, vyplň podlahu, obvodové zdi a dvě vnitřní překážky mimo hlavní koridor.
+- [x] Vstup umísti do středu buňky (2,16), výstup do (45,16); vyznač je barvou, dveře zatím nepřenášejí.
+- [x] Implementuj bezpečné čtení tile a převod world↔tile; zápis pouze uvnitř rozměrů.
+- [x] Vykresli dlaždice v režimu kamery, odliš Floor/Wall kontrastní tmavou paletou.
+- [x] Při inicializaci umísti hráče na spawn, při ukončení uvolni pole tiles; kamera čte skutečný rozměr místnosti.
 
 #### E. Technická specifikace
 
@@ -391,18 +391,18 @@ Viditelná místnost s jasnými stěnami, podlahou a značkami dveří; hráč p
 
 #### G. Testování
 
-- [ ] Ověř `len(tiles)==1536`, rohy Wall, spawn a exit Floor.
-- [ ] Převeď střed buněk (0,0), (47,31), (2,16) tam i zpět bez změny indexu.
-- [ ] Záporné a mimo-mapové čtení vrací Wall bez index error.
-- [ ] Zavři a znovu spusť hru; ověř správnou počáteční pozici.
+- [x] Ověř `len(tiles)==1536`, rohy Wall, spawn a exit Floor.
+- [x] Převeď střed buněk (0,0), (47,31), (2,16) tam i zpět bez změny indexu.
+- [x] Záporné a mimo-mapové čtení vrací Wall bez index error.
+- [x] Zavři a znovu spusť hru; ověř správnou počáteční pozici.
 
 #### H. Kritéria dokončení
 
-- [ ] Celá mapa je vykreslená z jednoho pole.
-- [ ] Převody souřadnic a hraniční čtení jsou správné.
-- [ ] Tiles mají jednoho vlastníka a uvolní se při ukončení.
+- [x] Celá mapa je vykreslená z jednoho pole.
+- [x] Převody souřadnic a hraniční čtení jsou správné.
+- [x] Tiles mají jednoho vlastníka a uvolní se při ukončení.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 
