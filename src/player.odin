@@ -2,6 +2,9 @@ package main
 
 import rl "vendor:raylib"
 
+PLAYER_SIZE :: 24
+PLAYER_HALF_SIZE :: 11.0
+
 Player :: struct {
 	pos:    rl.Vector2,
 	facing: rl.Vector2,
@@ -12,7 +15,7 @@ player_init :: proc(spawn: rl.Vector2) -> Player {
 	return Player{pos = spawn, facing = {0, -1}, speed = 220.0}
 }
 
-player_update :: proc(p: ^Player, input: Input_State, dt: f32) {
+player_update :: proc(p: ^Player, room: ^Room, input: Input_State, dt: f32) {
 	direction := input.move
 
 	if rl.Vector2Length(direction) > 0 {
@@ -20,41 +23,31 @@ player_update :: proc(p: ^Player, input: Input_State, dt: f32) {
 
 		p.facing = direction
 
-		p.pos.x += direction.x * p.speed * dt
-		p.pos.y += direction.y * p.speed * dt
+		delta := rl.Vector2{direction.x * p.speed * dt, direction.y * p.speed * dt}
+
+		half := rl.Vector2{PLAYER_HALF_SIZE, PLAYER_HALF_SIZE}
+
+		p.pos = move_with_collision(room, p.pos, half, delta)
 	}
 }
 
-PLAYER_SIZE :: 24
-
 player_bounds :: proc(p: ^Player) -> rl.Rectangle {
-	half := f32(PLAYER_SIZE) / 2
-
-	return rl.Rectangle {
-		x = p.pos.x - half,
-		y = p.pos.y - half,
-		width = PLAYER_SIZE,
-		height = PLAYER_SIZE,
-	}
+	return entity_bounds(p.pos, rl.Vector2{PLAYER_HALF_SIZE, PLAYER_HALF_SIZE})
 }
 
 player_render :: proc(p: ^Player, debug: bool) {
 	bounds := player_bounds(p)
 
-	// Hráč
 	rl.DrawRectangleRec(bounds, rl.BLUE)
 
-	// Směr pohledu
 	line_start := p.pos
 	line_end := rl.Vector2{p.pos.x + p.facing.x * 18, p.pos.y + p.facing.y * 18}
 
 	rl.DrawLineV(line_start, line_end, rl.RED)
 
 	if debug {
-		// Střed hráče
 		rl.DrawCircleV(p.pos, 3, rl.GREEN)
 
-		// Hitbox
 		rl.DrawRectangleLinesEx(bounds, 1, rl.GREEN)
 	}
 }

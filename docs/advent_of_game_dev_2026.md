@@ -426,12 +426,12 @@ Pohyb bez kolizí rozbíjí dungeon i boj. AABB proti tilemapě a oddělené osy
 
 #### D. Konkrétní úkoly
 
-- [ ] Vytvoř `collision.odin` a `entity_bounds` ze středu a poloviční velikosti.
-- [ ] V `aabb_hits_wall` vypočti rozsah potenciálně překrytých buněk; pravý/dolní okraj je exkluzivní (malý epsilon).
-- [ ] Implementuj `move_with_collision`: rozděl delta na N kroků podle největší osové složky, max 8 px; nejprve zkus X, potom Y a odmítni kolidující osu.
-- [ ] Při blokovaném kroku lze volitelně najít nejbližší bezpečnou pozici binárním půlením; pro MVP stačí odmítnutí kroku.
-- [ ] Připoj player_update k Room, odstraň redundantní hranice obrazovky a světa.
-- [ ] V debug vykresli AABB a kolidující dlaždice; ověř volný spawn.
+- [x] Vytvoř `collision.odin` a `entity_bounds` ze středu a poloviční velikosti.
+- [x] V `aabb_hits_wall` vypočti rozsah potenciálně překrytých buněk; pravý/dolní okraj je exkluzivní (malý epsilon).
+- [x] Implementuj `move_with_collision`: rozděl delta na N kroků podle největší osové složky, max 8 px; nejprve zkus X, potom Y a odmítni kolidující osu.
+- [x] Při blokovaném kroku lze volitelně najít nejbližší bezpečnou pozici binárním půlením; pro MVP stačí odmítnutí kroku.
+- [x] Připoj player_update k Room, odstraň redundantní hranice obrazovky a světa.
+- [x] V debug vykresli AABB a kolidující dlaždice; ověř volný spawn.
 
 #### E. Technická specifikace
 
@@ -445,18 +445,18 @@ Hráč narazí na zeď, může podél ní klouzat a neprojde ven ani při rychl�
 
 #### G. Testování
 
-- [ ] Drž pohyb do každé strany stěny 5 s; žádná AABB nepřekryje Wall.
-- [ ] Zkus diagonální pohyb podél dlouhé zdi; volná osa se pohybuje.
-- [ ] Zavolej kolizní funkci s delta 200 px proti zdi; nesmí ji přeskočit.
-- [ ] Zkus dotyk hranice bez překrytí, roh dvou zdí a úzký průchod; ověř bez NaN a mimo-mapového indexu.
+- [x] Drž pohyb do každé strany stěny 5 s; žádná AABB nepřekryje Wall.
+- [x] Zkus diagonální pohyb podél dlouhé zdi; volná osa se pohybuje.
+- [x] Zavolej kolizní funkci s delta 200 px proti zdi; nesmí ji přeskočit.
+- [x] Zkus dotyk hranice bez překrytí, roh dvou zdí a úzký průchod; ověř bez NaN a mimo-mapového indexu.
 
 #### H. Kritéria dokončení
 
-- [ ] Kolize platí pro obvod i vnitřní zdi.
-- [ ] Diagonální klouzání funguje a velké delta netuneluje.
-- [ ] Player používá obecný kolizní systém, ne vlastní duplicitu.
+- [x] Kolize platí pro obvod i vnitřní zdi.
+- [x] Diagonální klouzání funguje a velké delta netuneluje.
+- [x] Player používá obecný kolizní systém, ne vlastní duplicitu.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 

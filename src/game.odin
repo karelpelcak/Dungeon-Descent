@@ -52,7 +52,7 @@ game_update :: proc(g: ^Game, input: Input_State, dt: f32) {
 
 	g.sim_time += f64(g.sim_dt)
 
-	player_update(&g.player, input, g.sim_dt)
+	player_update(&g.player, &g.room, input, g.sim_dt)
 	camera_update(&g.camera, g.player.pos, {WORLD_WIDTH, WORLD_HEIGHT})
 }
 
