@@ -19,9 +19,11 @@ Room :: struct {
 	tiles:    [dynamic]Tile,
 	spawn:    rl.Vector2,
 	exit_pos: rl.Vector2,
+	seed:     u32,
+	fallback: bool,
 }
 
-room_init_fixed :: proc() -> Room {
+room_init_empty :: proc() -> Room {
 	room := Room {
 		width  = ROOM_WIDTH,
 		height = ROOM_HEIGHT,
@@ -48,6 +50,17 @@ room_init_fixed :: proc() -> Room {
 	room.spawn = tile_center(2, 16)
 	room.exit_pos = tile_center(45, 16)
 
+	return room
+}
+
+room_init_fixed :: proc() -> Room {
+	room := room_init_empty()
+
+	for y in 5 ..< 12 {
+		for x in 10 ..< 18 {
+			tile_set(&room, x, y, .Wall)
+		}
+	}
 	return room
 }
 

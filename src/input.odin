@@ -12,10 +12,7 @@ Input_State :: struct {
 read_input :: proc() -> Input_State {
 	input: Input_State
 
-	// Debug
 	input.debug_pressed = rl.IsKeyPressed(.F3)
-
-	// Movement - WSAD
 
 	if rl.IsKeyDown(.W) {
 		input.move.y -= 1

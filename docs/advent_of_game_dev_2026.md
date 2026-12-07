@@ -480,11 +480,11 @@ Náhodná mapa musí být hratelná pro každý seed. Pro jednoduchost generuj o
 
 #### D. Konkrétní úkoly
 
-- [ ] Zaveď `Rng` s vlastním u32 stavem (xorshift32; nenulový seed), `rng_next` a rozsah `rng_range` s jasně dokumentovaným inkluzivním intervalem.
-- [ ] Vytvoř podlahu a obvod jako v den 5; rezervuj koridor y=14..18 a 3×3 zóny vstupu a výstupu.
-- [ ] Vygeneruj 6–10 obdélníků zdí 2–5 × 2–4 tiles; odmítni překryv rezerv, případně omez pokusy na 100.
-- [ ] Proveď BFS ze spawnu po čtyřech sousedech; nepřístupné Floor buňky vyplň Wall a ověř výstup i prostor pro spawn.
-- [ ] V debug přidej R pro vygenerování dalšího seedu; před nahrazením místnosti uvolni staré tiles a resetuj kameru i hráče.
+- [x] Zaveď `Rng` s vlastním u32 stavem (xorshift32; nenulový seed), `rng_next` a rozsah `rng_range` s jasně dokumentovaným inkluzivním intervalem.
+- [x] Vytvoř podlahu a obvod jako v den 5; rezervuj koridor y=14..18 a 3×3 zóny vstupu a výstupu.
+- [x] Vygeneruj 6–10 obdélníků zdí 2–5 × 2–4 tiles; odmítni překryv rezerv, případně omez pokusy na 100.
+- [x] Proveď BFS ze spawnu po čtyřech sousedech; nepřístupné Floor buňky vyplň Wall a ověř výstup i prostor pro spawn.
+- [x] V debug přidej R pro vygenerování dalšího seedu; před nahrazením místnosti uvolni staré tiles a resetuj kameru i hráče.
 - [ ] Při chybě validace použij bezpečnou prázdnou místnost; zobraz seed a případný fallback v debug logu.
 
 #### E. Technická specifikace
@@ -502,18 +502,18 @@ R mění tvar překážek, stejný seed vrací stejný layout; všechny mapy dov
 
 #### G. Testování
 
-- [ ] Vygeneruj seed 1..100; každý má validní obvod, bezpečný spawn a dostupný exit.
-- [ ] Vygeneruj seed 42 dvakrát a porovnej všech 1536 tiles.
-- [ ] Vyzkoušej seed 0 (normalizuj na nenulový), extrémní seed a vynucený fallback.
-- [ ] Proveď 100 regenerací, zkontroluj stabilitu a ručně projdi alespoň 5 map.
+- [x] Vygeneruj seed 1..100; každý má validní obvod, bezpečný spawn a dostupný exit.
+- [x] Vygeneruj seed 42 dvakrát a porovnej všech 1536 tiles.
+- [x] Vyzkoušej seed 0 (normalizuj na nenulový), extrémní seed a vynucený fallback.
+- [x] Proveď 100 regenerací, zkontroluj stabilitu a ručně projdi alespoň 5 map.
 
 #### H. Kritéria dokončení
 
-- [ ] Generátor je reprodukovatelný a ukončuje se v omezeném počtu pokusů.
-- [ ] 100/100 map projde validací.
-- [ ] Pevná mapa zůstává fallbackem; žádná ztráta vlastnictví tiles.
+- [x] Generátor je reprodukovatelný a ukončuje se v omezeném počtu pokusů.
+- [x] 100/100 map projde validací.
+- [x] Pevná mapa zůstává fallbackem; žádná ztráta vlastnictví tiles.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 

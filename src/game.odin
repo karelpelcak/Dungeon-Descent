@@ -31,11 +31,34 @@ game_init :: proc(g: ^Game) {
 		mode          = .Playing,
 		debug_enabled = true,
 	}
-	g.room = room_init_fixed()
+
+	seed := u32(rl.GetRandomValue(1, 2147483647))
+
+	g.room = generate_room(seed)
 	g.player = player_init(g.room.spawn)
 	g.camera = camera_init(g.player.pos)
 
 	fmt.println("Len: {}", len(g.room.tiles))
+}
+
+game_regenerate_room :: proc(g: ^Game) {
+	next_seed := g.room.seed + u32(1)
+
+	if next_seed == 0 {
+		next_seed = 1
+	}
+
+	room_destroy(&g.room)
+
+	g.room = generate_room(next_seed)
+
+	g.player = player_init(g.room.spawn)
+
+	g.camera = camera_init(g.player.pos)
+
+	assert(room_validate(&g.room))
+
+	room_debug_log(&g.room)
 }
 
 game_update :: proc(g: ^Game, input: Input_State, dt: f32) {
@@ -47,6 +70,11 @@ game_update :: proc(g: ^Game, input: Input_State, dt: f32) {
 	}
 
 	if g.mode != .Playing {
+		return
+	}
+
+	if g.debug_enabled && rl.IsKeyPressed(.R) {
+		game_regenerate_room(g)
 		return
 	}
 
@@ -65,24 +93,14 @@ game_render :: proc(g: ^Game) {
 
 	rl.ClearBackground(rl.BLACK)
 
-	if g.debug_enabled {game_render_debug(g)}
-
 	rl.BeginMode2D(g.camera)
 
 	room_render(&g.room)
 	player_render(&g.player, g.debug_enabled)
 
-	// for x := 0; x <= WORLD_WIDTH; x += 64 {
-	// 	rl.DrawLine(i32(x), 0, i32(x), WORLD_HEIGHT, rl.LIGHTGRAY)
-	// }
-
-	// for y := 0; y <= WORLD_HEIGHT; y += 64 {
-	// 	rl.DrawLine(0, i32(y), WORLD_WIDTH, i32(y), rl.LIGHTGRAY)
-	// }
-
-	// rl.DrawCircleV(aim_world, 5, rl.RED)
-
 	rl.EndMode2D()
+
+	if g.debug_enabled {game_render_debug(g)}
 }
 
 game_render_debug :: proc(g: ^Game) {
@@ -100,6 +118,6 @@ game_render_debug :: proc(g: ^Game) {
 }
 
 game_shutdown :: proc(g: ^Game) {
-	room_destroy(&g.room)
+	defer room_destroy(&g.room)
 	g^ = Game{}
 }
