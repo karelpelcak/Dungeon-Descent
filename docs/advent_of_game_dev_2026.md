@@ -1586,16 +1586,16 @@ Povolené stavy: **Nezahájeno** / **Rozpracováno** / **Hotovo**. Stav Hotovo v
 
 | Den | Datum | Kapitola | Stav | Commit / poznámka |
 |---|---|---|---|---|
-| 1 | 1. 12. 2026 | [Založení projektu, Odin a Raylib](#den-1) | Nezahájeno | — |
-| 2 | 2. 12. 2026 | [Architektura, GameState a delta time](#den-2) | Nezahájeno | — |
-| 3 | 3. 12. 2026 | [Player systém a WASD](#den-3) | Nezahájeno | — |
-| 4 | 4. 12. 2026 | [Kamera sledující hráče](#den-4) | Nezahájeno | — |
-| 5 | 5. 12. 2026 | [Tilemap a první místnost](#den-5) | Nezahájeno | — |
-| 6 | 6. 12. 2026 | [Kolize hráče se zdmi](#den-6) | Nezahájeno | — |
-| 7 | 7. 12. 2026 | [Procedurální generování místností](#den-7) | Nezahájeno | — |
-| 8 | 8. 12. 2026 | [Propojené místnosti a postup](#den-8) | Nezahájeno | — |
-| 9 | 9. 12. 2026 | [Enemy systém a první nepřítel](#den-9) | Nezahájeno | — |
-| 10 | 10. 12. 2026 | [Enemy AI a pronásledování](#den-10) | Nezahájeno | — |
+| 1 | 1. 12. 2026 | [Založení projektu, Odin a Raylib](#den-1) | Hotovo | — |
+| 2 | 2. 12. 2026 | [Architektura, GameState a delta time](#den-2) | Hotovo | — |
+| 3 | 3. 12. 2026 | [Player systém a WASD](#den-3) | Hotovo | — |
+| 4 | 4. 12. 2026 | [Kamera sledující hráče](#den-4) | Hotovo | — |
+| 5 | 5. 12. 2026 | [Tilemap a první místnost](#den-5) | Hotovo | — |
+| 6 | 6. 12. 2026 | [Kolize hráče se zdmi](#den-6) | Hotovo | — |
+| 7 | 7. 12. 2026 | [Procedurální generování místností](#den-7) | Hotovo | — |
+| 8 | 8. 12. 2026 | [Propojené místnosti a postup](#den-8) | Hotovo | — |
+| 9 | 9. 12. 2026 | [Enemy systém a první nepřítel](#den-9) | Hotovo | — |
+| 10 | 10. 12. 2026 | [Enemy AI a pronásledování](#den-10) | Hotovo | — |
 | 11 | 11. 12. 2026 | [Combat a útoky hráče](#den-11) | Nezahájeno | — |
 | 12 | 12. 12. 2026 | [HP, poškození a smrt](#den-12) | Nezahájeno | — |
 | 13 | 13. 12. 2026 | [Loot a drop systém](#den-13) | Nezahájeno | — |

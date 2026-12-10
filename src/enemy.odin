@@ -186,7 +186,6 @@ spawn_room_enemies :: proc(g: ^Game, max_attempts: int = ENEMY_MAX_SPAWN_ATTEMPT
 	candidates := make([dynamic]rl.Vector2)
 	defer delete(candidates)
 
-	// Candidate must support the largest enemy.
 	max_half := rl.Vector2{NAV_MAX_HALF_SIZE, NAV_MAX_HALF_SIZE}
 
 	for y in 0 ..< g.room.height {
@@ -250,7 +249,6 @@ enemy_render :: proc(enemy: ^Enemy, debug: bool) {
 
 	rl.DrawRectangleRec(bounds, color)
 
-	// Type-specific visual details.
 	switch enemy.kind {
 	case .Slime:
 		rl.DrawRectangle(i32(enemy.pos.x - 6), i32(enemy.pos.y - 4), 3, 3, rl.DARKGREEN)
@@ -277,12 +275,10 @@ enemy_render :: proc(enemy: ^Enemy, debug: bool) {
 
 		rl.DrawCircleV(enemy.pos, 2, rl.WHITE)
 
-		// Movement direction.
 		line_end := enemy.pos + enemy.facing * 20
 
 		rl.DrawLineV(enemy.pos, line_end, rl.RED)
 
-		// Navigation waypoint.
 		if enemy.has_waypoint {
 			rl.DrawLineV(enemy.pos, enemy.waypoint, rl.SKYBLUE)
 
@@ -305,7 +301,6 @@ enemy_render :: proc(enemy: ^Enemy, debug: bool) {
 
 
 enemy_kind_for_spawn :: proc(run: ^Run_State, spawn_index: int, rng: ^Rng) -> Enemy_Kind {
-	// Guaranteed enemy types.
 	if spawn_index == 0 {
 		switch run.room_index {
 		case 0:
@@ -319,7 +314,6 @@ enemy_kind_for_spawn :: proc(run: ^Run_State, spawn_index: int, rng: ^Rng) -> En
 		}
 	}
 
-	// Random selection from unlocked types.
 	switch run.floor_index {
 	case 0:
 		return .Slime
@@ -363,8 +357,6 @@ enemy_has_clear_path :: proc(
 
 	direction := rl.Vector2Normalize(to_pos - from_pos)
 
-	// Check only the path needed to approach
-	// the player within stopping distance.
 	path_length := max(0.0, distance - ENEMY_STOP_DISTANCE)
 
 	travelled: f32 = 0
@@ -403,8 +395,6 @@ separation_vector :: proc(enemies: []Enemy, index: int) -> rl.Vector2 {
 		direction := rl.Vector2{}
 
 		if distance <= 0.001 {
-			// Deterministic separation for
-			// identical positions.
 			if enemy.id < other.id {
 				direction = {-1, 0}
 			} else {
@@ -433,8 +423,6 @@ enemy_choose_waypoint :: proc(enemy: ^Enemy, room: ^Room, nav: ^Navigation) {
 
 	center := tile_center(x, y)
 
-	// Center inside the current tile before
-	// moving to the next tile.
 	if rl.Vector2Distance(enemy.pos, center) > ENEMY_WAYPOINT_REACHED {
 		enemy.waypoint = center
 		enemy.has_waypoint = true
@@ -465,7 +453,6 @@ enemy_update :: proc(
 
 	player_distance := rl.Vector2Length(to_player)
 
-	// Stop near the player.
 	if player_distance <= ENEMY_STOP_DISTANCE {
 		enemy.blocked_time = 0
 		enemy.has_waypoint = false
@@ -473,22 +460,18 @@ enemy_update :: proc(
 		return
 	}
 
-	// Check direct path.
 	clear_path := enemy_has_clear_path(room, enemy.pos, player_pos, enemy.half_size)
 
-	// Return to direct chase when possible.
 	if clear_path && enemy.blocked_time < ENEMY_BLOCKED_TIME {
 		enemy.has_waypoint = false
 	}
 
-	// Select navigation target when needed.
 	if !clear_path || enemy.blocked_time >= ENEMY_BLOCKED_TIME {
 		if !enemy.has_waypoint {
 			enemy_choose_waypoint(enemy, room, nav)
 		}
 	}
 
-	// Finish current waypoint.
 	if enemy.has_waypoint {
 		waypoint_distance := rl.Vector2Distance(enemy.pos, enemy.waypoint)
 
@@ -501,7 +484,6 @@ enemy_update :: proc(
 		}
 	}
 
-	// Choose movement target.
 	target := player_pos
 
 	if enemy.has_waypoint {
@@ -518,8 +500,6 @@ enemy_update :: proc(
 
 	direction := to_target * (1.0 / target_distance)
 
-	// Separation is disabled during navigation
-	// or when the enemy is stuck.
 	if !enemy.has_waypoint && enemy.blocked_time < ENEMY_BLOCKED_TIME {
 		direction = direction + separation * ENEMY_SEPARATION_STRENGTH
 
@@ -533,10 +513,8 @@ enemy_update :: proc(
 	move_distance := enemy.speed * dt
 
 	if enemy.has_waypoint {
-		// Do not overshoot the waypoint.
 		move_distance = min(move_distance, target_distance)
 	} else {
-		// Do not overshoot stopping distance.
 		move_distance = min(move_distance, player_distance - ENEMY_STOP_DISTANCE)
 	}
 
@@ -548,26 +526,22 @@ enemy_update :: proc(
 
 	old_pos := enemy.pos
 
-	// Use the shared collision system.
 	enemy.pos = move_with_collision(room, enemy.pos, enemy.half_size, delta)
 
 	actual_move := enemy.pos - old_pos
 
 	actual_distance := rl.Vector2Length(actual_move)
 
-	// Detect insufficient movement.
 	if actual_distance < move_distance * 0.25 {
 		enemy.blocked_time += dt
 	} else {
 		enemy.blocked_time = 0
 	}
 
-	// Discard an unreachable waypoint.
 	if enemy.blocked_time >= ENEMY_BLOCKED_TIME {
 		enemy.has_waypoint = false
 	}
 
-	// Store actual movement direction for debug.
 	if actual_distance > 0.001 {
 		enemy.facing = actual_move * (1.0 / actual_distance)
 	}
