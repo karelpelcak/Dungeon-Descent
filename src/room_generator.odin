@@ -179,6 +179,7 @@ room_zone_is_clear :: proc(room: ^Room, pos: rl.Vector2) -> bool {
 
 
 room_validate :: proc(room: ^Room) -> bool {
+	// Validate dimensions.
 	if room.width != ROOM_WIDTH || room.height != ROOM_HEIGHT {
 		return false
 	}
@@ -187,6 +188,18 @@ room_validate :: proc(room: ^Room) -> bool {
 		return false
 	}
 
+	// Validate room kind.
+	if room.kind == .Boss {
+		if room.has_exit || room.exit_unlocked {
+			return false
+		}
+	} else {
+		if !room.has_exit {
+			return false
+		}
+	}
+
+	// Top and bottom walls.
 	for x in 0 ..< room.width {
 		if tile_at(room, x, 0) != .Wall {
 			return false
@@ -219,38 +232,52 @@ room_validate :: proc(room: ^Room) -> bool {
 		return false
 	}
 
-	if !room_zone_is_clear(room, room.exit_pos) {
-		return false
-	}
-
 	half := rl.Vector2{PLAYER_HALF_SIZE, PLAYER_HALF_SIZE}
 
 	if aabb_hits_wall(room, entity_bounds(room.spawn, half)) {
 		return false
 	}
 
-	if aabb_hits_wall(room, entity_bounds(room.exit_pos, half)) {
-		return false
+	if room.has_exit {
+		if !room_zone_is_clear(room, room.exit_pos) {
+			return false
+		}
+
+		if aabb_hits_wall(room, entity_bounds(room.exit_pos, half)) {
+			return false
+		}
 	}
 
 	visited := reachable_tiles(room, room.spawn)
 	defer delete(visited)
 
-	exit_x, exit_y := world_to_tile(room.exit_pos)
+	if room.has_exit {
+		exit_x, exit_y := world_to_tile(room.exit_pos)
 
-	if !tile_in_bounds(room, exit_x, exit_y) {
-		return false
-	}
+		if !tile_in_bounds(room, exit_x, exit_y) {
+			return false
+		}
 
-	exit_index := exit_y * room.width + exit_x
+		exit_index := exit_y * room.width + exit_x
 
-	if !visited[exit_index] {
-		return false
+		if !visited[exit_index] {
+			return false
+		}
 	}
 
 	for tile, i in room.tiles {
 		if tile == .Floor && !visited[i] {
 			return false
+		}
+	}
+
+	if room.kind == .Boss {
+		for y in 1 ..< room.height - 1 {
+			for x in 1 ..< room.width - 1 {
+				if tile_at(room, x, y) != .Floor {
+					return false
+				}
+			}
 		}
 	}
 

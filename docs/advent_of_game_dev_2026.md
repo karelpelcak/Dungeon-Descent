@@ -539,13 +539,13 @@ Lineární graf je nejmenší funkční dungeon. Místnosti se generují až př
 
 #### D. Konkrétní úkoly
 
-- [ ] Definuj `Run_State` s run_seed, floor_index, room_index a `Room_Kind` Normal/Boss; indexy používej od nuly.
-- [ ] Odvoď 10 seedů z run seedu předem a ulož je do pevného pole; nemíchej RNG layoutu a lootu.
-- [ ] Vytvoř `Door` nebo pole exit_pos s příznakem unlocked; zatím je každá místnost průchozí.
-- [ ] Na E v dosahu 48 px od výstupu nastav požadavek přechodu; prováděj jej až po update, nikoli při renderu.
-- [ ] Při přechodu zvyš room index, odvoď patro (0–2), uvolni starou mapu, načti novou, přesuň hráče na spawn a resetuj kameru.
-- [ ] Na indexu 9 vytvoř prázdnou boss arénu bez výstupu; zatím zobraz debug konec, nikoli Victory.
-- [ ] Odstraň běžnou debug regeneraci R nebo ji ponech výhradně v odděleném testovacím režimu.
+- [x] Definuj `Run_State` s run_seed, floor_index, room_index a `Room_Kind` Normal/Boss; indexy používej od nuly.
+- [x] Odvoď 10 seedů z run seedu předem a ulož je do pevného pole; nemíchej RNG layoutu a lootu.
+- [x] Vytvoř `Door` nebo pole exit_pos s příznakem unlocked; zatím je každá místnost průchozí.
+- [x] Na E v dosahu 48 px od výstupu nastav požadavek přechodu; prováděj jej až po update, nikoli při renderu.
+- [x] Při přechodu zvyš room index, odvoď patro (0–2), uvolni starou mapu, načti novou, přesuň hráče na spawn a resetuj kameru.
+- [x] Na indexu 9 vytvoř prázdnou boss arénu bez výstupu; zatím zobraz debug konec, nikoli Victory.
+- [x] Odstraň běžnou debug regeneraci R nebo ji ponech výhradně v odděleném testovacím režimu.
 
 #### E. Technická specifikace
 
@@ -559,18 +559,18 @@ E u výstupu přesune hráče do další mapy; debug ukazuje patro 1/3 a místno
 
 #### G. Testování
 
-- [ ] Projdi všech 10 map a ověř posloupnost 1–3, 4–6, 7–9, boss.
-- [ ] Stiskni E mimo dosah a drž E během přechodu: žádný neoprávněný nebo dvojitý přechod.
-- [ ] Zkus E v boss aréně; index se nezvýší nad 9.
-- [ ] Porovnej mapy stejného run seedu při dvou průchodech; zkontroluj zachování rychlosti hráče.
+- [x] Projdi všech 10 map a ověř posloupnost 1–3, 4–6, 7–9, boss.
+- [x] Stiskni E mimo dosah a drž E během přechodu: žádný neoprávněný nebo dvojitý přechod.
+- [x] Zkus E v boss aréně; index se nezvýší nad 9.
+- [x] Porovnej mapy stejného run seedu při dvou průchodech; zkontroluj zachování rychlosti hráče.
 
 #### H. Kritéria dokončení
 
-- [ ] Existuje přesně 10 dostupných scén v pořadí.
-- [ ] Přechod funguje jen u odemčených dveří a v dosahu.
-- [ ] Staré mapy se uvolňují a hráčovy trvalé atributy zůstávají.
+- [x] Existuje přesně 10 dostupných scén v pořadí.
+- [x] Přechod funguje jen u odemčených dveří a v dosahu.
+- [x] Staré mapy se uvolňují a hráčovy trvalé atributy zůstávají.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 
@@ -594,12 +594,12 @@ Nejdřív se oddělí data nepřátel od AI a combat logiky. Typové statistiky 
 
 #### D. Konkrétní úkoly
 
-- [ ] Založ `enemy.odin` a `Enemy_Kind`, `Enemy` s id, pos, half_size, hp, max_hp, speed, damage a alive.
-- [ ] Vytvoř konfiguraci Slime (30 HP, 90 px/s, hitbox 24 × 24), další typy přijdou zítra.
-- [ ] Game vlastní `[dynamic]Enemy`; inicializuj a uvolni jej spolu s během, při přechodu jej vyprázdni.
-- [ ] Vyber spawn z dosažitelných Floor buněk; vyžaduj AABB bez zdi, vzdálenost od hráče nejméně 160 px a od jiných spawnů 48 px.
-- [ ] Přidej 2–3 Slime v běžné místnosti; omez náhodné pokusy, při neúspěchu projdi kandidáty lineárně.
-- [ ] Vykresli nepřátele zeleně s debug id a hitboxem; nepřidávej zatím poškození ani zamykání dveří.
+- [x] Založ `enemy.odin` a `Enemy_Kind`, `Enemy` s id, pos, half_size, hp, max_hp, speed, damage a alive.
+- [x] Vytvoř konfiguraci Slime (30 HP, 90 px/s, hitbox 24 × 24), další typy přijdou zítra.
+- [x] Game vlastní `[dynamic]Enemy`; inicializuj a uvolni jej spolu s během, při přechodu jej vyprázdni.
+- [x] Vyber spawn z dosažitelných Floor buněk; vyžaduj AABB bez zdi, vzdálenost od hráče nejméně 160 px a od jiných spawnů 48 px.
+- [x] Přidej 2–3 Slime v běžné místnosti; omez náhodné pokusy, při neúspěchu projdi kandidáty lineárně.
+- [x] Vykresli nepřátele zeleně s debug id a hitboxem; nepřidávej zatím poškození ani zamykání dveří.
 
 #### E. Technická specifikace
 
@@ -613,18 +613,18 @@ V každé běžné místnosti stojí viditelní nepřátelé na bezpečných poz
 
 #### G. Testování
 
-- [ ] Ověř 100 seedů a počet 2–3; každý AABB je mimo zeď a 160 px od spawnu hráče.
-- [ ] Zkontroluj unikátní ID a vzdálenosti mezi nepřáteli.
-- [ ] Přejdi 9 místností; pole obsahuje jen aktuální skupinu.
-- [ ] Stejný seed dává stejné spawny; zkus vynucený neúspěch spawn pokusu.
+- [x] Ověř 100 seedů a počet 2–3; každý AABB je mimo zeď a 160 px od spawnu hráče.
+- [x] Zkontroluj unikátní ID a vzdálenosti mezi nepřáteli.
+- [x] Přejdi 9 místností; pole obsahuje jen aktuální skupinu.
+- [x] Stejný seed dává stejné spawny; zkus vynucený neúspěch spawn pokusu.
 
 #### H. Kritéria dokončení
 
-- [ ] Všechny Slime mají správné statistiky a render.
-- [ ] Spawn nikdy nekoliduje se zdí nebo hráčovým startem.
-- [ ] Pole se čistí bez duplicit nebo neplatných pointerů.
+- [x] Všechny Slime mají správné statistiky a render.
+- [x] Spawn nikdy nekoliduje se zdí nebo hráčovým startem.
+- [x] Pole se čistí bez duplicit nebo neplatných pointerů.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 
@@ -648,13 +648,13 @@ Přímé pronásledování přes zdi není použitelné. Levné řešení je sd�
 
 #### D. Konkrétní úkoly
 
-- [ ] Doplň Skeleton a Brute se statistikami z MVP, hitboxy 22 × 22 a 28 × 28.
-- [ ] Uprav spawn podle patra a garantuj typy: místnost 0 Slime, 3 Skeleton, 6 Brute; ostatní náhodně z odemčených typů.
-- [ ] Každý frame spočítej směrový vektor k hráči; zastav při vzdálenosti 30 px a používej `move_with_collision`.
-- [ ] Pokud se nepřítel blokuje déle než 0,3 s nebo je mimo přímou cestu, zvol sousední Floor s nižší BFS vzdáleností a jdi ke středu buňky; nedělej náhodné změny každý frame.
-- [ ] Přepočítej BFS při změně hráčovy buňky, nejvýše 5× za sekundu; nepřístupné označ −1.
-- [ ] Přidej jemné oddělení nepřátel jako omezený odpudivý vektor, aplikovaný také přes kolizi; pokud uvíznou, preferuj navigaci před separací.
-- [ ] Vykresli typy odlišnou barvou/siluetou a v debug směr pohybu.
+- [x] Doplň Skeleton a Brute se statistikami z MVP, hitboxy 22 × 22 a 28 × 28.
+- [x] Uprav spawn podle patra a garantuj typy: místnost 0 Slime, 3 Skeleton, 6 Brute; ostatní náhodně z odemčených typů.
+- [x] Každý frame spočítej směrový vektor k hráči; zastav při vzdálenosti 30 px a používej `move_with_collision`.
+- [x] Pokud se nepřítel blokuje déle než 0,3 s nebo je mimo přímou cestu, zvol sousední Floor s nižší BFS vzdáleností a jdi ke středu buňky; nedělej náhodné změny každý frame.
+- [x] Přepočítej BFS při změně hráčovy buňky, nejvýše 5× za sekundu; nepřístupné označ −1.
+- [x] Přidej jemné oddělení nepřátel jako omezený odpudivý vektor, aplikovaný také přes kolizi; pokud uvíznou, preferuj navigaci před separací.
+- [x] Vykresli typy odlišnou barvou/siluetou a v debug směr pohybu.
 
 #### E. Technická specifikace
 
@@ -668,18 +668,18 @@ Tři rozlišitelní nepřátelé sledují hráče různými rychlostmi a větši
 
 #### G. Testování
 
-- [ ] Změř posun každého typu na volné podlaze za 1 s; odpovídá rychlostem ±2 px před kontaktem.
-- [ ] Odděl hráče překážkou; nepřítel se dostane na druhou stranu v testovací mapě do 15 s.
-- [ ] Zkontroluj 5 nepřátel v úzké části mapy; nikdo neprojde Wall.
-- [ ] Nech AI běžet 2 minuty a sleduj FPS, NaN a uváznutí; zopakuj na 5 seedech.
+- [x] Změř posun každého typu na volné podlaze za 1 s; odpovídá rychlostem ±2 px před kontaktem.
+- [x] Odděl hráče překážkou; nepřítel se dostane na druhou stranu v testovací mapě do 15 s.
+- [x] Zkontroluj 5 nepřátel v úzké části mapy; nikdo neprojde Wall.
+- [x] Nech AI běžet 2 minuty a sleduj FPS, NaN a uváznutí; zopakuj na 5 seedech.
 
 #### H. Kritéria dokončení
 
-- [ ] Všechny tři typy lze potkat v běhu.
-- [ ] AI respektuje zdi, reaguje na pohyb hráče a zvládne testovací překážku.
-- [ ] Přepočet navigace je omezený a debug umožňuje diagnostiku.
+- [x] Všechny tři typy lze potkat v běhu.
+- [x] AI respektuje zdi, reaguje na pohyb hráče a zvládne testovací překážku.
+- [x] Přepočet navigace je omezený a debug umožňuje diagnostiku.
 
-- [ ] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
+- [x] Všechny povinné denní testy jsou PASS, regresní smoke test prošel, build funguje a neexistuje známá kritická chyba.
 
 #### I. Výstupy dne
 
